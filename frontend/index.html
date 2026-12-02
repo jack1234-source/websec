@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SecuLens checks website security headers and HTTPS configuration.">
+  <title>SecuLens — Website Security Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>Secu<span class="brand-accent">Lens</span></span></a>
+    <span class="top-note"><span class="live-dot"></span> Website security scanner</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> SECURITY POSTURE CHECK</div>
+      <h1>See your website<br><span>through a security lens.</span></h1>
+      <p class="hero-copy">Check essential HTTP security headers, HTTPS, and cookie protections in seconds. Get clear findings and practical recommendations.</p>
+
+      <form id="scan-form" class="scan-form">
+        <div class="url-field">
+          <span class="url-icon">↗</span>
+          <input id="url-input" type="text" placeholder="Enter a domain or URL, e.g. example.com" autocomplete="url" required>
+        </div>
+        <button id="scan-button" type="submit"><span>Analyze website</span><span class="button-arrow">→</span></button>
+      </form>
+      <p class="form-hint">Only scan websites you own or have permission to assess.</p>
+      <div id="error-message" class="error-message" role="alert" hidden></div>
+    </section>
+
+    <section id="loading" class="loading-panel" hidden>
+      <div class="spinner"></div><div><strong>Analyzing website...</strong><p>Checking response headers and security settings.</p></div>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="results-heading"><div><div class="eyebrow">SCAN REPORT</div><h2>Security overview</h2></div><span id="scan-target" class="target-pill"></span></div>
+      <div class="overview-grid">
+        <article class="score-card panel">
+          <div class="card-label">SECURITY SCORE</div>
+          <div class="score-layout">
+            <div id="score-ring" class="score-ring"><div><strong id="score-value">0</strong><small>/ 100</small></div></div>
+            <div class="score-copy"><span id="grade" class="grade">—</span><h3 id="grade-label">Awaiting results</h3><p id="score-description">Your security summary will appear here.</p></div>
+          </div>
+        </article>
+        <article class="stats-card panel">
+          <div class="card-label">CHECK SUMMARY</div>
+          <div class="stat-row"><span><i class="stat-dot pass"></i> Passed</span><strong id="passed-count">0</strong></div>
+          <div class="stat-row"><span><i class="stat-dot fail"></i> Needs attention</span><strong id="failed-count">0</strong></div>
+          <div class="stat-row"><span><i class="stat-dot info"></i> Informational</span><strong id="info-count">0</strong></div>
+          <div class="response-line"><span>HTTP response</span><strong id="http-status">—</strong></div>
+        </article>
+      </div>
+      <div class="section-heading"><div><div class="eyebrow">DETAILED ANALYSIS</div><h2>Security checks</h2></div><span id="check-count" class="muted"></span></div>
+      <div id="checks-list" class="checks-list"></div>
+      <div class="disclaimer">This automated check covers selected, externally observable controls. It is not a penetration test, full vulnerability assessment, or guarantee that a website is secure.</div>
+    </section>
+
+    <section class="how-section">
+      <div class="eyebrow">SIMPLE. FAST. ACTIONABLE.</div>
+      <h2>Security clarity, without the noise.</h2>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">⌁</span><h3>Header analysis</h3><p>Review important browser security headers and identify missing protections.</p></article>
+        <article class="feature-card"><span class="feature-icon">◈</span><h3>Clear scoring</h3><p>Understand your baseline with a simple score and individual check results.</p></article>
+        <article class="feature-card"><span class="feature-icon">↗</span><h3>Actionable fixes</h3><p>Get practical guidance to improve your website's security configuration.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span class="brand"><span class="brand-mark">S</span> SecuLens</span><span>Built for learning and defensive security.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
